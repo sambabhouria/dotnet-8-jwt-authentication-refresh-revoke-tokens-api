@@ -1,0 +1,9 @@
+info:
+  name: User Info
+  type: folder
+  seq: 2
+
+request:
+  auth:
+    type: bearer
+    token: "{{jwt}}"

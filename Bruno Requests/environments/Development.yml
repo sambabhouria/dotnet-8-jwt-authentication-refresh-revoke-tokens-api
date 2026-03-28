@@ -1,0 +1,6 @@
+name: Development
+variables:
+  - name: baseUrl
+    value: https://localhost:7195
+  - secret: true
+    name: jwt

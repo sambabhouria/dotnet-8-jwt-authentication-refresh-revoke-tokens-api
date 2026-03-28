@@ -1,0 +1,32 @@
+info:
+  name: Authenticate User
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/users/authenticate"
+  body:
+    type: json
+    data: |-
+      {
+        "username": "test",
+        "password": "test"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const content = res.body;
+
+        console.log(content);
+
+        bru.setEnvVar("jwt", content.jwtToken)
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

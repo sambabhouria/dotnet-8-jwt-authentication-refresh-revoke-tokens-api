@@ -1,0 +1,56 @@
+@baseUrl = https://localhost:7195
+
+@authenticatedJwt = {{authenticate.response.body.$.jwtToken}}
+@refreshedJwt = {{refresh.response.body.$.jwtToken}}
+
+@accessToken = {{authenticatedJwt}}
+
+###
+
+# Authenticate the user and gets the jwt.
+
+# @name authenticate
+POST {{baseUrl}}/users/authenticate HTTP/1.1
+Content-Type: application/json
+
+{
+  "username": "test",
+  "password": "test"
+}
+
+###
+
+# Get a new jwt for the user if the refresh token is valid.
+
+# @name refresh
+POST {{baseUrl}}/users/refresh-token HTTP/1.1
+Authorization: Bearer {{accessToken}}
+
+###
+
+# Revoke a refresh token
+
+POST {{baseUrl}}/users/revoke-token HTTP/1.1
+Authorization: Bearer {{accessToken}}
+
+###
+
+# Get all the users
+
+GET {{baseUrl}}/users HTTP/1.1
+Authorization: Bearer {{accessToken}}
+
+###
+
+# Get a user by Id
+
+GET {{baseUrl}}/users/1 HTTP/1.1
+Authorization: Bearer {{accessToken}}
+
+###
+
+# Get the refresh tokens of a user
+
+@id=1
+GET {{baseUrl}}/users/{{id}}/refresh-tokens HTTP/1.1
+Authorization: Bearer {{accessToken}}

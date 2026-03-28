@@ -1,3 +1,0 @@
-﻿<Project>
-  <Import Project="../build/jw-refresh-tokens-api.props" />
-</Project>
